@@ -38,9 +38,6 @@ func _ready() -> void:
 	_player.position = spawn.global_position if spawn else Vector3(0, 1, 4.5)
 	add_child(_player)
 
-	# Fallback floor closes collision gaps between the authored terrain slabs.
-	_add_continuous_safety_floor()
-
 	# Trigger de fin (déplaçable dans l'éditeur).
 	var end := get_node_or_null("Triggers/ClearingEnd") as Area3D
 	if end:
@@ -127,18 +124,6 @@ func _process(_delta: float) -> void:
 		_update_objective("UPSTREAM  ·  Reach the hidden source")
 
 
-func _add_continuous_safety_floor() -> void:
-	var body := StaticBody3D.new()
-	body.name = "ContinuousSafetyFloor"
-	body.position = Vector3(0, -0.14, -50)
-	var collision := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = Vector3(40, 0.2, 135)
-	collision.shape = shape
-	body.add_child(collision)
-	get_node_or_null("Terrain").add_child(body)
-
-
 func _on_player_hp_changed(current: int, maximum: int) -> void:
 	if _health_label:
 		_health_label.text = "VITALITY    %02d / %02d" % [current, maximum]
@@ -153,7 +138,7 @@ func _spawn_fosa_encounter() -> void:
 	_fosa_spawned = true
 	_fosa = FosaScript.new()
 	var marker := get_node_or_null("Markers/FosaSpawn") as Node3D
-	_fosa.position = Vector3(0, 0.5, -43)
+	_fosa.position = marker.position if marker else Vector3(0, 0, -43)
 	add_child(_fosa)
 	if _player:
 		_fosa.activate(_player)

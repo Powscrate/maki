@@ -77,7 +77,6 @@
 [ext_resource type="Texture2D" uid="uid://bjxxx5gmfww1h" path="res://assets/decor/ruine_mur_ruine_mur_albedo.jpg" id="75_y1ofk"]
 [ext_resource type="Texture2D" uid="uid://bnchqoo3s1cy8" path="res://assets/decor/ruine_mur_ruine_mur_orm.jpg" id="76_k0x2w"]
 [ext_resource type="Texture2D" uid="uid://y6nyhvvufksk" path="res://assets/decor/ruine_mur_ruine_mur_normal.jpg" id="77_uyfif"]
-[ext_resource type="Script" uid="uid://u2je5rcvn16d" path="res://scripts/collectible.gd" id="78_uulbp"]
 [ext_resource type="Script" uid="uid://cwgxnh4q1cdqa" path="res://scripts/npc_simple.gd" id="79_640d3"]
 [ext_resource type="Script" uid="uid://de8pjxuknqwjt" path="res://scripts/ambient_anim.gd" id="80_vny4t"]
 [ext_resource type="PackedScene" uid="uid://dyrdmd4xbsvfc" path="res://assets/butterfly.glb" id="81_mb17d"]
@@ -2696,95 +2695,12 @@ mesh = SubResource("BoxMesh_vsjqc")
 [node name="Collision" type="CollisionShape3D" parent="Terrain/Ground_Side_East" unique_id=1477871557]
 shape = SubResource("BoxShape3D_qcg41")
 
-[node name="Grass_Nest" type="StaticBody3D" parent="Terrain" unique_id=1603617949]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -2)
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Grass_Nest" unique_id=1526844398]
-shape = SubResource("BoxShape3D_ducgw")
-
-[node name="Mesh" type="MeshInstance3D" parent="Terrain/Grass_Nest" unique_id=959782244]
-material_override = SubResource("StandardMaterial3D_sf52a")
-mesh = SubResource("ArrayMesh_r57i6")
-
-[node name="Grass_Grove" type="StaticBody3D" parent="Terrain" unique_id=316579845]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.02, -18)
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Grass_Grove" unique_id=1341865544]
-shape = SubResource("BoxShape3D_t8qba")
-
-[node name="Mesh" type="MeshInstance3D" parent="Terrain/Grass_Grove" unique_id=476440153]
-material_override = SubResource("StandardMaterial3D_0crhc")
-mesh = SubResource("ArrayMesh_a1p3f")
-
-[node name="Grass_Grove_East" type="StaticBody3D" parent="Terrain" unique_id=1262274913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.02, -32)
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Grass_Grove_East" unique_id=1679129309]
-shape = SubResource("BoxShape3D_bubx6")
-
-[node name="Mesh" type="MeshInstance3D" parent="Terrain/Grass_Grove_East" unique_id=1933169936]
-material_override = SubResource("StandardMaterial3D_6c7a6")
-mesh = SubResource("ArrayMesh_2tgf8")
-
-[node name="Grass_Deep" type="StaticBody3D" parent="Terrain" unique_id=1052254615]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.02, -48)
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Grass_Deep" unique_id=266421398]
-shape = SubResource("BoxShape3D_f22kj")
-
-[node name="Mesh" type="MeshInstance3D" parent="Terrain/Grass_Deep" unique_id=1468925021]
-material_override = SubResource("StandardMaterial3D_362hd")
-mesh = SubResource("ArrayMesh_3bhtc")
-
-[node name="Grass_Rocks" type="StaticBody3D" parent="Terrain" unique_id=1414098199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -72)
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Grass_Rocks" unique_id=39964291]
-shape = SubResource("BoxShape3D_5j5a7")
-
-[node name="Mesh" type="MeshInstance3D" parent="Terrain/Grass_Rocks" unique_id=896506300]
-material_override = SubResource("StandardMaterial3D_uaks1")
-mesh = SubResource("ArrayMesh_1dcc1")
-
-[node name="Grass_Clearing" type="StaticBody3D" parent="Terrain" unique_id=439943543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -95)
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Grass_Clearing" unique_id=258359114]
-shape = SubResource("BoxShape3D_hb8df")
-
-[node name="Mesh" type="MeshInstance3D" parent="Terrain/Grass_Clearing" unique_id=1933608242]
-material_override = SubResource("StandardMaterial3D_6trwl")
-mesh = SubResource("ArrayMesh_7y1hh")
-
-[node name="Grass_Forest_West" type="StaticBody3D" parent="Terrain" unique_id=1447373983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -0.02, -35)
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Grass_Forest_West" unique_id=352375145]
-shape = SubResource("BoxShape3D_6t0ii")
-
-[node name="Mesh" type="MeshInstance3D" parent="Terrain/Grass_Forest_West" unique_id=402620631]
-material_override = SubResource("StandardMaterial3D_0ew5r")
-mesh = SubResource("ArrayMesh_4iqiy")
-
-[node name="Grass_Forest_East" type="StaticBody3D" parent="Terrain" unique_id=1329400033]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, -0.02, -40)
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Grass_Forest_East" unique_id=471188960]
-shape = SubResource("BoxShape3D_c3got")
-
-[node name="Mesh" type="MeshInstance3D" parent="Terrain/Grass_Forest_East" unique_id=1961922795]
-material_override = SubResource("StandardMaterial3D_hkd8r")
-mesh = SubResource("ArrayMesh_mdhak")
-
 [node name="Forest_Floor_East" type="StaticBody3D" parent="Terrain" unique_id=664512861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -0.01, -40)
 
 [node name="Mesh" type="MeshInstance3D" parent="Terrain/Forest_Floor_East" unique_id=1779456653]
 material_override = SubResource("StandardMaterial3D_gmfuk")
 mesh = SubResource("BoxMesh_vpos1")
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Forest_Floor_East" unique_id=263705851]
-shape = SubResource("BoxShape3D_7qj2c")
 
 [node name="Forest_Floor_Deep" type="StaticBody3D" parent="Terrain" unique_id=2133988711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -58)
@@ -2793,18 +2709,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -58)
 material_override = SubResource("StandardMaterial3D_fsx0n")
 mesh = SubResource("BoxMesh_ywxit")
 
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Forest_Floor_Deep" unique_id=387947617]
-shape = SubResource("BoxShape3D_wxa13")
-
 [node name="Forest_Floor_West" type="StaticBody3D" parent="Terrain" unique_id=711088857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -0.01, -46)
 
 [node name="Mesh" type="MeshInstance3D" parent="Terrain/Forest_Floor_West" unique_id=1563043107]
 material_override = SubResource("StandardMaterial3D_k8bud")
 mesh = SubResource("BoxMesh_3icv5")
-
-[node name="Collision" type="CollisionShape3D" parent="Terrain/Forest_Floor_West" unique_id=1066440948]
-shape = SubResource("BoxShape3D_x35kl")
 
 [node name="Mound_Grove" type="StaticBody3D" parent="Terrain" unique_id=575100607]
 transform = Transform3D(0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, 0, 0, 0, 1, -6, 0.25, -14)
@@ -4691,28 +4601,6 @@ light_color = Color(0.4, 0.85, 1, 1)
 light_energy = 1.2
 omni_range = 6.0
 
-[node name="Collectibles" type="Node3D" parent="." unique_id=168819913]
-
-[node name="Mango_1" type="Area3D" parent="Collectibles" unique_id=931462917]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.85, -15.8)
-script = ExtResource("78_uulbp")
-
-[node name="Mango_2" type="Area3D" parent="Collectibles" unique_id=1674962095]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.85, -21.8)
-script = ExtResource("78_uulbp")
-
-[node name="Mango_3" type="Area3D" parent="Collectibles" unique_id=603177928]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1.65, -16)
-script = ExtResource("78_uulbp")
-
-[node name="Mango_4" type="Area3D" parent="Collectibles" unique_id=236796867]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.45, -44)
-script = ExtResource("78_uulbp")
-
-[node name="Mango_5" type="Area3D" parent="Collectibles" unique_id=1088662735]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.85, -72)
-script = ExtResource("78_uulbp")
-
 [node name="NPCs" type="Node3D" parent="." unique_id=288422168]
 
 [node name="NPC_Sifaka" type="Node3D" parent="NPCs" unique_id=1221039633]
@@ -4798,10 +4686,10 @@ libraries/ = SubResource("AnimationLibrary_umn1b")
 [node name="Markers" type="Node3D" parent="." unique_id=1097630498]
 
 [node name="PlayerSpawn" type="Marker3D" parent="Markers" unique_id=440188750]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 4.5)
 
 [node name="FosaSpawn" type="Marker3D" parent="Markers" unique_id=468671299]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -43)
 
 [node name="Triggers" type="Node3D" parent="." unique_id=266265218]
 
