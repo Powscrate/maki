@@ -54,7 +54,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _player == null or _ending_triggered:
 		return
-	var progress := clampf((4.5 - _player.global_position.z) / 104.5, 0.0, 1.0)
+	var progress := clampf((4.5 - _player.global_position.z) / 113.5, 0.0, 1.0)
 	if _chapter_progress:
 		_chapter_progress.value = progress * 100.0
 	if progress >= 0.22 and _stage < 1:

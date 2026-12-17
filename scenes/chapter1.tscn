@@ -2462,6 +2462,40 @@ size = Vector3(64, 40, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_uaks1"]
 size = Vector3(64, 40, 2)
 
+[sub_resource type="Shader" id="Shader_Ranohira_Stream"]
+code = """
+shader_type spatial;
+render_mode blend_mix, depth_draw_never, cull_disabled;
+uniform vec3 water_tint : source_color = vec3(0.23, 0.56, 0.58);
+void fragment() {
+	float ripple_a = sin(UV.x * 31.0 + UV.y * 8.0 + TIME * 0.55);
+	float ripple_b = sin(UV.x * 17.0 - UV.y * 13.0 - TIME * 0.38);
+	float shimmer = 0.5 + 0.5 * (ripple_a * 0.55 + ripple_b * 0.45);
+	ALBEDO = water_tint * (0.82 + shimmer * 0.22);
+	ROUGHNESS = 0.24;
+	METALLIC = 0.12;
+	EMISSION = water_tint * shimmer * 0.035;
+	ALPHA = 0.80;
+}
+"""
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Ranohira_Stream"]
+render_priority = 1
+shader = SubResource("Shader_Ranohira_Stream")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_Ranohira_Stream"]
+size = Vector2(3.8, 14.0)
+subdivide_width = 2
+subdivide_depth = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_Ranohira_Spring"]
+top_radius = 3.8
+bottom_radius = 3.8
+height = 0.035
+radial_segments = 48
+rings = 1
+
+
 [node name="Chapter1" type="Node3D" unique_id=1240717193]
 script = ExtResource("1_exkin")
 
@@ -4441,12 +4475,12 @@ skeleton = NodePath("")
 [node name="tronc2" type="StaticBody3D" parent="Decor/05_AncientClearing/Baobab_Clearing" unique_id=2063048834]
 
 [node name="Mystery_Orb" type="MeshInstance3D" parent="Decor/05_AncientClearing" unique_id=993509724]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -102)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -109)
 material_override = SubResource("StandardMaterial3D_5qet7")
 mesh = SubResource("SphereMesh_wdtk3")
 
 [node name="Mystery_Light" type="OmniLight3D" parent="Decor/05_AncientClearing" unique_id=1672085812]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -102)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -109)
 light_color = Color(0.4, 0.85, 1, 1)
 light_energy = 1.2
 omni_range = 6.0
@@ -4600,7 +4634,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -43)
 [node name="Triggers" type="Node3D" parent="." unique_id=266265218]
 
 [node name="ClearingEnd" type="Area3D" parent="Triggers" unique_id=1621881427]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -100)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -109)
 
 [node name="@CollisionShape3D@6" type="CollisionShape3D" parent="Triggers/ClearingEnd" unique_id=559913469]
 shape = SubResource("BoxShape3D_04o5l")
@@ -5992,3 +6026,55 @@ transform = Transform3D(-1.1213765, 0, 0.5687289, 0, 1.2573535, 0, -0.5687289, 0
 [node name="fougere2" type="MeshInstance3D" parent="Vegetation/ShrubClusters/Shrub_115" unique_id=1472322227]
 mesh = SubResource("ArrayMesh_rxajp")
 skeleton = NodePath("")
+
+[node name="Watercourse" type="Node3D" parent="." unique_id=1765300000]
+
+[node name="StreamSegment_01" type="MeshInstance3D" parent="Watercourse" unique_id=1765300001]
+transform = Transform3D(0.9486833, 0, -0.3162278, 0, 1, 0, 0.3162278, 0, 0.9486833, -2.000, 0.045, -104.000)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("PlaneMesh_Ranohira_Stream")
+
+[node name="StreamSegment_02" type="MeshInstance3D" parent="Watercourse" unique_id=1765300002]
+transform = Transform3D(0.9965458, 0, -0.0830455, 0, 1, 0, 0.0830455, 0, 0.9965458, -4.500, 0.045, -92.000)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("PlaneMesh_Ranohira_Stream")
+
+[node name="StreamSegment_03" type="MeshInstance3D" parent="Watercourse" unique_id=1765300003]
+transform = Transform3D(0.9863939, 0, 0.1643990, 0, 1, 0, -0.1643990, 0, 0.9863939, -4.000, 0.045, -80.000)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("PlaneMesh_Ranohira_Stream")
+
+[node name="StreamSegment_04" type="MeshInstance3D" parent="Watercourse" unique_id=1765300004]
+transform = Transform3D(0.9486833, 0, 0.3162278, 0, 1, 0, -0.3162278, 0, 0.9486833, -1.000, 0.045, -68.000)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("PlaneMesh_Ranohira_Stream")
+
+[node name="StreamSegment_05" type="MeshInstance3D" parent="Watercourse" unique_id=1765300005]
+transform = Transform3D(0.9701425, 0, 0.2425356, 0, 1, 0, -0.2425356, 0, 0.9701425, 2.500, 0.045, -56.000)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("PlaneMesh_Ranohira_Stream")
+
+[node name="StreamSegment_06" type="MeshInstance3D" parent="Watercourse" unique_id=1765300006]
+transform = Transform3D(1.0000000, 0, 0.0000000, 0, 1, 0, -0.0000000, 0, 1.0000000, 4.000, 0.045, -44.000)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("PlaneMesh_Ranohira_Stream")
+
+[node name="StreamSegment_07" type="MeshInstance3D" parent="Watercourse" unique_id=1765300007]
+transform = Transform3D(0.9701425, 0, -0.2425356, 0, 1, 0, 0.2425356, 0, 0.9701425, 2.500, 0.045, -32.000)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("PlaneMesh_Ranohira_Stream")
+
+[node name="StreamSegment_08" type="MeshInstance3D" parent="Watercourse" unique_id=1765300008]
+transform = Transform3D(0.9486833, 0, -0.3162278, 0, 1, 0, 0.3162278, 0, 0.9486833, -1.000, 0.045, -20.000)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("PlaneMesh_Ranohira_Stream")
+
+[node name="StreamSegment_09" type="MeshInstance3D" parent="Watercourse" unique_id=1765300009]
+transform = Transform3D(0.9965458, 0, 0.0830455, 0, 1, 0, -0.0830455, 0, 0.9965458, -2.500, 0.045, -8.000)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("PlaneMesh_Ranohira_Stream")
+
+[node name="SpringPool" type="MeshInstance3D" parent="Watercourse" unique_id=1765300020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -109)
+material_override = SubResource("ShaderMaterial_Ranohira_Stream")
+mesh = SubResource("CylinderMesh_Ranohira_Spring")
