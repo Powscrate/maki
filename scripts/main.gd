@@ -17,8 +17,6 @@ var _player: CharacterBody3D
 var _fosa: CharacterBody3D
 var _fosa_spawned := false
 var _ending_triggered := false
-var _intro_layer: CanvasLayer
-var _intro_open := true
 
 
 func _ready() -> void:
@@ -48,64 +46,11 @@ func _ready() -> void:
 	_update_objective("FOLLOW THE STREAM  ·  Find the water source")
 	_player.hp_changed.connect(_on_player_hp_changed)
 	_on_player_hp_changed(_player.hp, _player.max_hp)
-	_show_chapter_intro()
 
 
 # ----------------------------------------------------------------------------
 # Progression
 # ----------------------------------------------------------------------------
-func _unhandled_input(event: InputEvent) -> void:
-	if _intro_open and (event.is_action_pressed("ui_accept") or event is InputEventMouseButton and event.pressed):
-		_intro_open = false
-		if _intro_layer:
-			_intro_layer.queue_free()
-		get_viewport().set_input_as_handled()
-
-
-func _show_chapter_intro() -> void:
-	_intro_layer = CanvasLayer.new()
-	_intro_layer.layer = 10
-	add_child(_intro_layer)
-	var shade := ColorRect.new()
-	shade.color = Color(0.025, 0.055, 0.045, 0.94)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_intro_layer.add_child(shade)
-	var panel := PanelContainer.new()
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-390, -245)
-	panel.size = Vector2(780, 490)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.10, 0.16, 0.12, 0.98)
-	style.border_color = Color(0.82, 0.62, 0.28)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(18)
-	style.content_margin_left = 36
-	style.content_margin_right = 36
-	style.content_margin_top = 28
-	style.content_margin_bottom = 26
-	panel.add_theme_stylebox_override("panel", style)
-	_intro_layer.add_child(panel)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 15)
-	panel.add_child(box)
-	var title := Label.new()
-	title.text = "CHAPTER 1  ·  THE WATER OF THE HIRA"
-	title.add_theme_font_size_override("font_size", 28)
-	title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.43))
-	box.add_child(title)
-	var story := Label.new()
-	story.text = "At Isalo, an old account speaks of a stream bordered by forest where hira—ring-tailed lemurs—came to drink. The stream was called Ranohira, and a nearby Bara settlement later bore the same name. Madagascar National Parks also records the name as ‘water of the hira’.\n\nYou are Tany. Trace the stream to its hidden source, cross the forest and face the danger guarding the way. The journey is an original adventure inspired by local accounts, not a claim to tell one definitive version of the name’s origin."
-	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	story.add_theme_font_size_override("font_size", 17)
-	story.add_theme_color_override("font_color", Color(0.92, 0.94, 0.86))
-	box.add_child(story)
-	var controls := Label.new()
-	controls.text = "MOVE  WASD / arrows     JUMP  Space     RUN  Shift     ATTACK  E     CLIMB  F\nPress Enter or click to begin"
-	controls.add_theme_font_size_override("font_size", 15)
-	controls.add_theme_color_override("font_color", Color(0.98, 0.76, 0.38))
-	box.add_child(controls)
-
-
 func _process(_delta: float) -> void:
 	if _player == null or _ending_triggered:
 		return
@@ -156,35 +101,7 @@ func _on_clearing_entered(body: Node) -> void:
 	if not body.is_in_group("player"):
 		return
 	_ending_triggered = true
-	_update_objective("CHAPTER COMPLETE — The stream gave Ranohira its name; the hira gave the stream its story. The trail continues beyond Isalo…")
-	_show_ending_card()
-
-
-func _show_ending_card() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 9
-	add_child(layer)
-	var card := PanelContainer.new()
-	card.set_anchors_preset(Control.PRESET_CENTER)
-	card.position = Vector2(-310, -100)
-	card.size = Vector2(620, 200)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.13, 0.10, 0.96)
-	style.border_color = Color(0.82, 0.62, 0.28)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(16)
-	style.content_margin_left = 24
-	style.content_margin_right = 24
-	style.content_margin_top = 22
-	style.content_margin_bottom = 22
-	card.add_theme_stylebox_override("panel", style)
-	layer.add_child(card)
-	var label := Label.new()
-	label.text = "THE WATER OF THE HIRA\n\nThe old name carries the memory of a stream and the lemurs who came to drink. Your journey through Bara country has only just begun."
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", 20)
-	label.add_theme_color_override("font_color", Color(0.96, 0.92, 0.78))
-	card.add_child(label)
+	_update_objective("")
 
 
 # ----------------------------------------------------------------------------

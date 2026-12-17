@@ -26,6 +26,9 @@ func _ready() -> void:
 	var ps: PackedScene = load("res://assets/characters/fosa.glb")
 	if ps:
 		model_root = ps.instantiate()
+		# The imported animal faces +Z, while this controller steers its forward along -Z.
+		# Rotate only the visual root so chase movement and facing direction agree.
+		model_root.rotation.y = PI
 		model_root.scale = Vector3.ONE * 0.75
 		add_child(model_root)
 		_enable_vertex_colors(model_root)
