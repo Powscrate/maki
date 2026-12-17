@@ -222,8 +222,6 @@ func _process(delta: float) -> void:
 # --- Configuration des touches (en code, donc rien à régler dans l'éditeur) ---
 
 func _setup_inputs() -> void:
-	if InputMap.has_action("move_forward"):
-		return
 	# physical_keycode : W/A/S/D = positions ZQSD sur un clavier AZERTY
 	_key_action("move_forward", [KEY_W, KEY_UP])
 	_key_action("move_back", [KEY_S, KEY_DOWN])
