@@ -230,6 +230,7 @@ func _setup_inputs() -> void:
 	_key_action("jump", [KEY_SPACE])
 	_key_action("run", [KEY_SHIFT])
 	_key_action("attack", [KEY_E])
+	_key_action("interact", [KEY_Q])
 	_key_action("cam_left", [])
 	_key_action("cam_right", [])
 	_key_action("cam_up", [])
@@ -246,6 +247,7 @@ func _setup_inputs() -> void:
 	_button_action("jump", JOY_BUTTON_A)
 	_button_action("run", JOY_BUTTON_X)
 	_button_action("attack", JOY_BUTTON_B)
+	_button_action("interact", JOY_BUTTON_Y)
 
 
 func _key_action(action: StringName, keys: Array) -> void:

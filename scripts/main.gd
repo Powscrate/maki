@@ -7,18 +7,26 @@ extends Node3D
 
 const PlayerScript = preload("res://scripts/player.gd")
 const FosaScript = preload("res://scripts/fosa_enemy.gd")
+const LANDMARK_NOTES := [
+	"LISTENING STONE 01 / 04  ·  Old accounts remember hira beside the stream.",
+	"LISTENING STONE 02 / 04  ·  One account says the stream lent its name to a Bara settlement.",
+	'LISTENING STONE 03 / 04  ·  Another recorded explanation is "water of the hira."',
+	"LISTENING STONE 04 / 04  ·  Accounts vary; both connect water and lemurs."
+]
 
 var _objective: Label
 var _health_label: Label
 var _health_fill: ProgressBar
 var _chapter_progress: ProgressBar
-var _stage := 0
 var _player: CharacterBody3D
 var _fosa: CharacterBody3D
 var _fosa_spawned := false
+var _fosa_defeated := false
 var _ending_triggered := false
-
-
+var _landmarks: Array[Area3D] = []
+var _active_landmark: Area3D
+var _interaction_hint: Label
+var _activated_landmarks: Dictionary = {}
 func _ready() -> void:
 	# Corrige les matériaux des GLB (couleurs par sommet) y compris ceux ajoutés à la main.
 	_prepare_scene_materials(self)
@@ -46,27 +54,73 @@ func _ready() -> void:
 	_update_objective("FOLLOW THE STREAM  ·  Find the water source")
 	_player.hp_changed.connect(_on_player_hp_changed)
 	_on_player_hp_changed(_player.hp, _player.max_hp)
+	for node in get_tree().get_nodes_in_group("story_landmark"):
+		if node is Area3D:
+			_landmarks.append(node as Area3D)
+	_landmarks.sort_custom(
+		func(a: Area3D, b: Area3D) -> bool:
+			return a.global_position.z > b.global_position.z
+	)
+	_update_landmark_objective()
 
 
 # ----------------------------------------------------------------------------
 # Progression
 # ----------------------------------------------------------------------------
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and _active_landmark and not _ending_triggered:
+		_activate_landmark(_active_landmark)
+		get_viewport().set_input_as_handled()
+
+
 func _process(_delta: float) -> void:
 	if _player == null or _ending_triggered:
 		return
-	var progress := clampf((4.5 - _player.global_position.z) / 113.5, 0.0, 1.0)
+	var travel := clampf((4.5 - _player.global_position.z) / 113.5, 0.0, 1.0)
+	var landmark_progress := float(_activated_landmarks.size()) / maxf(float(_landmarks.size()), 1.0)
 	if _chapter_progress:
-		_chapter_progress.value = progress * 100.0
-	if progress >= 0.22 and _stage < 1:
-		_stage = 1
-		_update_objective("THE OLD STREAM  ·  Follow its bend through the grove")
-	if progress >= 0.42 and not _fosa_spawned:
-		_stage = 2
-		_update_objective("A SHADOW IN THE FOREST  ·  Evade or drive it back")
+		_chapter_progress.value = (travel * 0.58 + landmark_progress * 0.42) * 100.0
+	if travel >= 0.42 and not _fosa_spawned:
 		_spawn_fosa_encounter()
-	if progress >= 0.68 and _stage < 3:
-		_stage = 3
-		_update_objective("UPSTREAM  ·  Reach the hidden source")
+
+	_active_landmark = null
+	var nearest := 3.1
+	for landmark in _landmarks:
+		if not is_instance_valid(landmark) or _activated_landmarks.has(landmark.get_instance_id()):
+			continue
+		var distance := _player.global_position.distance_to(landmark.global_position)
+		if distance < nearest:
+			nearest = distance
+			_active_landmark = landmark
+	if _interaction_hint:
+		_interaction_hint.visible = _active_landmark != null
+		if _active_landmark:
+			_interaction_hint.text = "Q  ·  LISTEN"
+
+
+func _activate_landmark(landmark: Area3D) -> void:
+	if _activated_landmarks.has(landmark.get_instance_id()):
+		return
+	_activated_landmarks[landmark.get_instance_id()] = true
+	var glow := landmark.get_parent().get_node_or_null("StoryGlow") as OmniLight3D
+	if glow:
+		glow.light_color = Color(0.49, 0.88, 0.58, 1)
+		glow.light_energy = 1.2
+	if _player:
+		_player.spawn_point = _player.global_position
+	_update_landmark_objective()
+	if _chapter_progress:
+		var travel := clampf((4.5 - _player.global_position.z) / 113.5, 0.0, 1.0)
+		var landmark_progress := float(_activated_landmarks.size()) / maxf(float(_landmarks.size()), 1.0)
+		_chapter_progress.value = (travel * 0.58 + landmark_progress * 0.42) * 100.0
+
+
+func _update_landmark_objective() -> void:
+	var next_index := _activated_landmarks.size()
+	if next_index < LANDMARK_NOTES.size():
+		_update_objective(LANDMARK_NOTES[next_index])
+	else:
+		_update_objective("ALL FOUR LISTENING STONES HEARD  ·  Follow the stream to its source")
 
 
 func _on_player_hp_changed(current: int, maximum: int) -> void:
@@ -92,13 +146,20 @@ func _spawn_fosa_encounter() -> void:
 
 
 func _on_fosa_defeated() -> void:
-	_update_objective("Le fosa est repoussé. Rejoins la clairière ancienne.")
+	_fosa_defeated = true
+	_update_objective("The fosa has retreated. Continue tracing the stream.")
 
 
 func _on_clearing_entered(body: Node) -> void:
 	if _ending_triggered:
 		return
 	if not body.is_in_group("player"):
+		return
+	if _activated_landmarks.size() < _landmarks.size():
+		_update_objective("The spring is quiet. Trace every listening stone first.")
+		return
+	if not _fosa_defeated:
+		_update_objective("The spring remains guarded. Face the fosa in the forest.")
 		return
 	_ending_triggered = true
 	_update_objective("")
@@ -183,9 +244,20 @@ func _build_hud() -> void:
 	_chapter_progress = ProgressBar.new()
 	_chapter_progress.custom_minimum_size = Vector2(0, 3)
 	_chapter_progress.show_percentage = false
-	_chapter_progress.add_theme_stylebox_override("background", _hud_bar_style(Color(0.18, 0.22, 0.18)))
-	_chapter_progress.add_theme_stylebox_override("fill", _hud_bar_style(Color(0.85, 0.67, 0.34)))
+	var progress_bg := _hud_bar_style(Color(0.18, 0.22, 0.18))
+	var progress_fill := _hud_bar_style(Color(0.85, 0.67, 0.34))
+	_chapter_progress.add_theme_stylebox_override("background", progress_bg)
+	_chapter_progress.add_theme_stylebox_override("fill", progress_fill)
 	box.add_child(_chapter_progress)
+	_interaction_hint = Label.new()
+	_interaction_hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_interaction_hint.position = Vector2(-160, -92)
+	_interaction_hint.size = Vector2(320, 42)
+	_interaction_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_interaction_hint.add_theme_font_size_override("font_size", 18)
+	_interaction_hint.add_theme_color_override("font_color", Color(1.0, 0.89, 0.62))
+	_interaction_hint.visible = false
+	layer.add_child(_interaction_hint)
 
 
 func _hud_bar_style(color: Color) -> StyleBoxFlat:
