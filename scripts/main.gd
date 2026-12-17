@@ -2,25 +2,23 @@ extends Node3D
 ## Chapter 1 - "The Mango Valley" (Tany - The Secret of Madagascar)
 ##
 ## Le niveau est un VRAI scène éditable : scenes/chapter1.tscn.
-## Ce script ne fait que le "gameplay" : joueur, objectifs, mangues, fosa, fin.
+## Runtime chapter flow: exploration, predator encounter, and stream-source finale.
 ## Tu peux déplacer/ajouter/supprimer n'importe quel décor directement dans Godot.
 
 const PlayerScript = preload("res://scripts/player.gd")
 const FosaScript = preload("res://scripts/fosa_enemy.gd")
 
-var _collected := 0
-var _total := 0
-var _label: Label
 var _objective: Label
+var _health_label: Label
+var _health_fill: ProgressBar
+var _chapter_progress: ProgressBar
+var _stage := 0
 var _player: CharacterBody3D
-var _chapter_state := "collect" # collect -> predator -> clearing -> done
 var _fosa: CharacterBody3D
 var _fosa_spawned := false
 var _ending_triggered := false
 var _intro_layer: CanvasLayer
 var _intro_open := true
-var _story_panel: PanelContainer
-var _story_label: Label
 
 
 func _ready() -> void:
@@ -40,15 +38,8 @@ func _ready() -> void:
 	_player.position = spawn.global_position if spawn else Vector3(0, 1, 4.5)
 	add_child(_player)
 
-	# Mangues : connexion des signaux.
-	var collected_root := get_node_or_null("Collectibles")
-	if collected_root:
-		for c in collected_root.get_children():
-			if c.has_signal("collected"):
-				c.collected.connect(_on_collected)
-		_total = collected_root.get_child_count()
-	else:
-		_total = 5
+	# Fallback floor closes collision gaps between the authored terrain slabs.
+	_add_continuous_safety_floor()
 
 	# Trigger de fin (déplaçable dans l'éditeur).
 	var end := get_node_or_null("Triggers/ClearingEnd") as Area3D
@@ -57,7 +48,9 @@ func _ready() -> void:
 			end.body_entered.connect(_on_clearing_entered)
 
 	_build_hud()
-	_update_objective("Objectif : Récolte 5 mangues pour la famille.")
+	_update_objective("FOLLOW THE STREAM  ·  Find the water source")
+	_player.hp_changed.connect(_on_player_hp_changed)
+	_on_player_hp_changed(_player.hp, _player.max_hp)
 	_show_chapter_intro()
 
 
@@ -104,7 +97,7 @@ func _show_chapter_intro() -> void:
 	title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.43))
 	box.add_child(title)
 	var story := Label.new()
-	story.text = "At the foot of Isalo, a stream runs from a deep valley toward the Manamaty. Hira—ring-tailed lemurs—gathered in the forest along its banks.\n\nA historical account collected in Ranohira tells that the stream took its name from those lemurs; the nearby Bara settlement later took the stream’s name. Another account recorded by Madagascar National Parks explains Ranohira as ‘water of the hira’. The stories differ in detail, but both connect this place-name to water, lemurs and the land of the Bara.\n\nYou are Tany, a young lemur. Follow the old stream, gather fruit for your family, and learn why this valley is remembered. This is a dramatized adventure inspired by those accounts—not a retelling of a single confirmed origin."
+	story.text = "At Isalo, an old account speaks of a stream bordered by forest where hira—ring-tailed lemurs—came to drink. The stream was called Ranohira, and a nearby Bara settlement later bore the same name. Madagascar National Parks also records the name as ‘water of the hira’.\n\nYou are Tany. Trace the stream to its hidden source, cross the forest and face the danger guarding the way. The journey is an original adventure inspired by local accounts, not a claim to tell one definitive version of the name’s origin."
 	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	story.add_theme_font_size_override("font_size", 17)
 	story.add_theme_color_override("font_color", Color(0.92, 0.94, 0.86))
@@ -116,15 +109,42 @@ func _show_chapter_intro() -> void:
 	box.add_child(controls)
 
 
-func _on_collected() -> void:
-	_collected += 1
-	_update_hud()
-	if _player and _player.has_method("play_pickup"):
-		_player.play_pickup()
-	if _collected >= _total and _chapter_state == "collect":
-		_chapter_state = "predator"
-		_update_objective("Les mangues sont récoltées... mais la vallée est trop silencieuse. Avance prudemment.")
+func _process(_delta: float) -> void:
+	if _player == null or _ending_triggered:
+		return
+	var progress := clampf((4.5 - _player.global_position.z) / 104.5, 0.0, 1.0)
+	if _chapter_progress:
+		_chapter_progress.value = progress * 100.0
+	if progress >= 0.22 and _stage < 1:
+		_stage = 1
+		_update_objective("THE OLD STREAM  ·  Follow its bend through the grove")
+	if progress >= 0.42 and not _fosa_spawned:
+		_stage = 2
+		_update_objective("A SHADOW IN THE FOREST  ·  Evade or drive it back")
 		_spawn_fosa_encounter()
+	if progress >= 0.68 and _stage < 3:
+		_stage = 3
+		_update_objective("UPSTREAM  ·  Reach the hidden source")
+
+
+func _add_continuous_safety_floor() -> void:
+	var body := StaticBody3D.new()
+	body.name = "ContinuousSafetyFloor"
+	body.position = Vector3(0, -0.14, -50)
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(40, 0.2, 135)
+	collision.shape = shape
+	body.add_child(collision)
+	get_node_or_null("Terrain").add_child(body)
+
+
+func _on_player_hp_changed(current: int, maximum: int) -> void:
+	if _health_label:
+		_health_label.text = "VITALITY    %02d / %02d" % [current, maximum]
+	if _health_fill:
+		_health_fill.max_value = maximum
+		_health_fill.value = current
 
 
 func _spawn_fosa_encounter() -> void:
@@ -133,7 +153,7 @@ func _spawn_fosa_encounter() -> void:
 	_fosa_spawned = true
 	_fosa = FosaScript.new()
 	var marker := get_node_or_null("Markers/FosaSpawn") as Node3D
-	_fosa.position = marker.global_position if marker else Vector3(0, 0.5, -86)
+	_fosa.position = Vector3(0, 0.5, -43)
 	add_child(_fosa)
 	if _player:
 		_fosa.activate(_player)
@@ -142,7 +162,6 @@ func _spawn_fosa_encounter() -> void:
 
 
 func _on_fosa_defeated() -> void:
-	_chapter_state = "clearing"
 	_update_objective("Le fosa est repoussé. Rejoins la clairière ancienne.")
 
 
@@ -151,11 +170,7 @@ func _on_clearing_entered(body: Node) -> void:
 		return
 	if not body.is_in_group("player"):
 		return
-	if _chapter_state == "collect":
-		_update_objective("Tu sens une présence étrange... mais il te faut d'abord les 5 mangues.")
-		return
 	_ending_triggered = true
-	_chapter_state = "done"
 	_update_objective("CHAPTER COMPLETE — The stream gave Ranohira its name; the hira gave the stream its story. The trail continues beyond Isalo…")
 	_show_ending_card()
 
@@ -180,7 +195,7 @@ func _show_ending_card() -> void:
 	card.add_theme_stylebox_override("panel", style)
 	layer.add_child(card)
 	var label := Label.new()
-	label.text = "THE WATER OF THE HIRA\\n\\nThe old name carries the memory of a stream and the lemurs who came to drink. Your journey through Bara country has only just begun."
+	label.text = "THE WATER OF THE HIRA\n\nThe old name carries the memory of a stream and the lemurs who came to drink. Your journey through Bara country has only just begun."
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_size_override("font_size", 20)
 	label.add_theme_color_override("font_color", Color(0.96, 0.92, 0.78))
@@ -218,20 +233,64 @@ func _prepare_scene_materials(root: Node) -> void:
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "HUD"
-	_label = Label.new()
-	_label.position = Vector2(16, 12)
-	layer.add_child(_label)
-	_objective = Label.new()
-	_objective.position = Vector2(16, 44)
-	_objective.modulate = Color(1.0, 0.96, 0.82)
-	layer.add_child(_objective)
+	layer.layer = 5
 	add_child(layer)
-	_update_hud()
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	margin.position = Vector2(26, 22)
+	margin.add_theme_constant_override("margin_left", 0)
+	margin.add_theme_constant_override("margin_top", 0)
+	layer.add_child(margin)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(330, 0)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.035, 0.075, 0.07, 0.82)
+	style.border_color = Color(0.65, 0.78, 0.56, 0.65)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(12)
+	style.content_margin_left = 18
+	style.content_margin_right = 18
+	style.content_margin_top = 14
+	style.content_margin_bottom = 14
+	panel.add_theme_stylebox_override("panel", style)
+	margin.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	panel.add_child(box)
+	var chapter := Label.new()
+	chapter.text = "RANOHIRA   /   CHAPTER 01"
+	chapter.add_theme_font_size_override("font_size", 12)
+	chapter.add_theme_color_override("font_color", Color(0.78, 0.83, 0.64))
+	box.add_child(chapter)
+	_objective = Label.new()
+	_objective.text = "FOLLOW THE STREAM"
+	_objective.add_theme_font_size_override("font_size", 16)
+	_objective.add_theme_color_override("font_color", Color(0.98, 0.91, 0.70))
+	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(_objective)
+	_health_label = Label.new()
+	_health_label.add_theme_font_size_override("font_size", 12)
+	_health_label.add_theme_color_override("font_color", Color(0.90, 0.94, 0.87))
+	box.add_child(_health_label)
+	_health_fill = ProgressBar.new()
+	_health_fill.custom_minimum_size = Vector2(0, 7)
+	_health_fill.show_percentage = false
+	_health_fill.add_theme_stylebox_override("background", _hud_bar_style(Color(0.2, 0.24, 0.20)))
+	_health_fill.add_theme_stylebox_override("fill", _hud_bar_style(Color(0.65, 0.83, 0.48)))
+	box.add_child(_health_fill)
+	_chapter_progress = ProgressBar.new()
+	_chapter_progress.custom_minimum_size = Vector2(0, 3)
+	_chapter_progress.show_percentage = false
+	_chapter_progress.add_theme_stylebox_override("background", _hud_bar_style(Color(0.18, 0.22, 0.18)))
+	_chapter_progress.add_theme_stylebox_override("fill", _hud_bar_style(Color(0.85, 0.67, 0.34)))
+	box.add_child(_chapter_progress)
 
 
-func _update_hud() -> void:
-	var counts := "Mangues : %d/%d" % [_collected, _total]
-	_label.text = counts + "   |   Chapitre 1 : The Mango Valley\nZQSD/WASD : bouger | Shift : courir | Espace : sauter | E : attaque | F : grimper/lâcher\nClic : caméra | Echap : libérer souris"
+func _hud_bar_style(color: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.set_corner_radius_all(6)
+	return style
 
 
 func _update_objective(text: String) -> void:
