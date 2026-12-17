@@ -1,0 +1,6 @@
+res://scripts/main.gd
+res://scripts/player.gd
+res://main.tscn
+res://scripts/generate_chapter1_scene.gd
+res://scripts/world_depth.gd
+res://scenes/chapter1.tscn
