@@ -143,19 +143,12 @@ roughness = 0.95
 [sub_resource type="BoxMesh" id="BoxMesh_vpos1"]
 size = Vector3(26, 0.08, 20)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fsx0n"]
-albedo_color = Color(0.24, 0.42, 0.18, 1)
-roughness = 0.95
-
-[sub_resource type="BoxMesh" id="BoxMesh_ywxit"]
-size = Vector3(30, 0.08, 22)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8bud"]
 albedo_color = Color(0.28, 0.46, 0.2, 1)
 roughness = 0.95
 
 [sub_resource type="BoxMesh" id="BoxMesh_3icv5"]
-size = Vector3(16, 0.08, 18)
+size = Vector3(49.346313, 0.08, 144.2731)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kngth"]
 albedo_color = Color(0.48, 0.36, 0.24, 1)
@@ -2414,7 +2407,7 @@ glow_intensity = 0.06
 glow_bloom = 0.03
 glow_hdr_threshold = 1.1
 fog_enabled = true
-fog_light_color = Color(0.62, 0.74, 0.60, 1)
+fog_light_color = Color(0.62, 0.74, 0.6, 1)
 fog_light_energy = 0.86
 fog_sun_scatter = 0.22
 fog_density = 0.0055
@@ -2490,6 +2483,7 @@ light_energy = 0.28
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, -10)
 
 [node name="Mesh" type="MeshInstance3D" parent="Terrain/Ground_Main_1" unique_id=2048382355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.064, -0.003, -0.01)
 material_override = SubResource("StandardMaterial3D_qywdj")
 mesh = SubResource("BoxMesh_gpgg3")
 
@@ -2546,14 +2540,11 @@ mesh = SubResource("BoxMesh_vpos1")
 [node name="Forest_Floor_Deep" type="StaticBody3D" parent="Terrain" unique_id=2133988711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -58)
 
-[node name="Mesh" type="MeshInstance3D" parent="Terrain/Forest_Floor_Deep" unique_id=816085977]
-material_override = SubResource("StandardMaterial3D_fsx0n")
-mesh = SubResource("BoxMesh_ywxit")
-
 [node name="Forest_Floor_West" type="StaticBody3D" parent="Terrain" unique_id=711088857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -0.01, -46)
 
 [node name="Mesh" type="MeshInstance3D" parent="Terrain/Forest_Floor_West" unique_id=1563043107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.154, -0.023, -8.858)
 material_override = SubResource("StandardMaterial3D_k8bud")
 mesh = SubResource("BoxMesh_3icv5")
 
@@ -2611,7 +2602,7 @@ skeleton = NodePath("")
 [node name="sol2" type="StaticBody3D" parent="Decor/01_Nest/Nest_Home" unique_id=1250710824]
 
 [node name="Baobab_Start" parent="Decor/01_Nest" unique_id=1046212795 instance=ExtResource("6_7ms0c")]
-transform = Transform3D(0.7386058, 0, -0.13023613, 0, 0.75, 0, 0.13023613, 0, 0.7386058, -6.6, 0, 1)
+transform = Transform3D(0.7386058, 0, -0.13023613, 0, 0.75, 0, 0.13023613, 0, 0.7386058, -6.6, 0, 0.77147675)
 
 [node name="baobab2" type="MeshInstance3D" parent="Decor/01_Nest/Baobab_Start" unique_id=44150113]
 mesh = SubResource("ArrayMesh_eet41")
@@ -4460,6 +4451,62 @@ light_color = Color(0.4, 0.85, 1, 1)
 light_energy = 1.2
 omni_range = 6.0
 
+[node name="ForestCanopy" type="Node3D" parent="Decor" unique_id=2011393696]
+
+[node name="CanopyTree_01" parent="Decor/ForestCanopy" unique_id=1600000001 instance=ExtResource("26_6pg61")]
+transform = Transform3D(0.750717, 0, 0.565706, 0, 0.94, 0, -0.565706, 0, 0.750717, -23.2, 0, -6)
+
+[node name="CanopyTree_02" parent="Decor/ForestCanopy" unique_id=1600000002 instance=ExtResource("30_k42ln")]
+transform = Transform3D(0.289419, 0, 1.009325, 0, 1.05, 0, -1.009325, 0, 0.289419, 23, 0, -12)
+
+[node name="CanopyTree_03" parent="Decor/ForestCanopy" unique_id=1600000003 instance=ExtResource("30_k42ln")]
+transform = Transform3D(-0.401372, 0, 1.04561, 0, 1.12, 0, -1.04561, 0, -0.401372, -24, 0, -20)
+
+[node name="CanopyTree_04" parent="Decor/ForestCanopy" unique_id=1600000004 instance=ExtResource("26_6pg61")]
+transform = Transform3D(-0.780204, 0, 0.487526, 0, 0.92, 0, -0.487526, 0, -0.780204, 24, 0, -27)
+
+[node name="CanopyTree_05" parent="Decor/ForestCanopy" unique_id=1600000005 instance=ExtResource("26_6pg61")]
+transform = Transform3D(-1.095814, 0, -0.095871, 0, 1.1, 0, 0.095871, 0, -1.095814, -23, 0, -34)
+
+[node name="CanopyTree_06" parent="Decor/ForestCanopy" unique_id=1600000006 instance=ExtResource("30_k42ln")]
+transform = Transform3D(-0.713419, 0, -0.642365, 0, 0.96, 0, 0.642365, 0, -0.713419, 23.2, 0, -41)
+
+[node name="CanopyTree_07" parent="Decor/ForestCanopy" unique_id=1600000007 instance=ExtResource("30_k42ln")]
+transform = Transform3D(-0.206074, 0, -1.060157, 0, 1.08, 0, 1.060157, 0, -0.206074, -24, 0, -48)
+
+[node name="CanopyTree_08" parent="Decor/ForestCanopy" unique_id=1600000008 instance=ExtResource("26_6pg61")]
+transform = Transform3D(0.455906, 0, -0.934746, 0, 1.04, 0, 0.934746, 0, 0.455906, 24, 0, -55)
+
+[node name="CanopyTree_09" parent="Decor/ForestCanopy" unique_id=1600000009 instance=ExtResource("26_6pg61")]
+transform = Transform3D(0.819726, 0, -0.417671, 0, 0.92, 0, 0.417671, 0, 0.819726, -23, 0, -62)
+
+[node name="CanopyTree_10" parent="Decor/ForestCanopy" unique_id=1600000010 instance=ExtResource("30_k42ln")]
+transform = Transform3D(1.102985, 0, 0.194486, 0, 1.12, 0, -0.194486, 0, 1.102985, 23.3, 0, -69)
+
+[node name="CanopyTree_11" parent="Decor/ForestCanopy" unique_id=1600000011 instance=ExtResource("30_k42ln")]
+transform = Transform3D(0.668358, 0, 0.716727, 0, 0.98, 0, -0.716727, 0, 0.668358, -24, 0, -76)
+
+[node name="CanopyTree_12" parent="Decor/ForestCanopy" unique_id=1600000012 instance=ExtResource("26_6pg61")]
+transform = Transform3D(0.112891, 0, 1.074084, 0, 1.08, 0, -1.074084, 0, 0.112891, 24, 0, -83)
+
+[node name="CanopyTree_13" parent="Decor/ForestCanopy" unique_id=1600000013 instance=ExtResource("26_6pg61")]
+transform = Transform3D(-0.53564, 0, 0.891454, 0, 1.04, 0, -0.891454, 0, -0.53564, -23.1, 0, -90)
+
+[node name="CanopyTree_14" parent="Decor/ForestCanopy" unique_id=1600000014 instance=ExtResource("30_k42ln")]
+transform = Transform3D(-0.853009, 0, 0.344638, 0, 0.92, 0, -0.344638, 0, -0.853009, 23.4, 0, -97)
+
+[node name="CanopyTree_15" parent="Decor/ForestCanopy" unique_id=1600000015 instance=ExtResource("30_k42ln")]
+transform = Transform3D(-1.062518, 0, -0.284701, 0, 1.1, 0, 0.284701, 0, -1.062518, -24, 0, -104)
+
+[node name="CanopyTree_16" parent="Decor/ForestCanopy" unique_id=1600000016 instance=ExtResource("26_6pg61")]
+transform = Transform3D(-0.627975, 0, -0.803771, 0, 1.02, 0, 0.803771, 0, -0.627975, 24, 0, -111)
+
+[node name="CanopyTree_17" parent="Decor/ForestCanopy" unique_id=1600000017 instance=ExtResource("26_6pg61")]
+transform = Transform3D(-0.016754, 0, -0.959854, 0, 0.96, 0, 0.959854, 0, -0.016754, -23.5, 0, -118)
+
+[node name="CanopyTree_18" parent="Decor/ForestCanopy" unique_id=1600000018 instance=ExtResource("30_k42ln")]
+transform = Transform3D(0.634808, 0, -0.873738, 0, 1.08, 0, 0.873738, 0, 0.634808, 23.4, 0, -122)
+
 [node name="NPCs" type="Node3D" parent="." unique_id=288422168]
 
 [node name="NPC_Sifaka" type="Node3D" parent="NPCs" unique_id=1221039633]
@@ -4676,7 +4723,7 @@ metadata/role = "Limite invisible du chapitre 1"
 shape = SubResource("BoxShape3D_uaks1")
 
 [node name="Edge_Cliff_W_00" parent="Boundaries" unique_id=1454273119 instance=ExtResource("58_6ng5s")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -31.5, 0, 10)
+transform = Transform3D(-0.0036380608, -0.007088743, 0.99996823, 0.00022181924, 0.99997485, 0.007089597, -0.9999933, 0.00024760337, -0.003636397, -25.381857, 0, 10)
 
 [node name="falaise_02" type="MeshInstance3D" parent="Boundaries/Edge_Cliff_W_00" unique_id=401972704]
 mesh = SubResource("ArrayMesh_qskts")
@@ -4685,7 +4732,7 @@ skeleton = NodePath("")
 [node name="bloc2" type="StaticBody3D" parent="Boundaries/Edge_Cliff_W_00" unique_id=1926429749]
 
 [node name="Edge_Cliff_E_00" parent="Boundaries" unique_id=2029141913 instance=ExtResource("58_6ng5s")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 31.5, 0, 10)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.987335, 0, 10)
 
 [node name="falaise_02" type="MeshInstance3D" parent="Boundaries/Edge_Cliff_E_00" unique_id=1516635918]
 mesh = SubResource("ArrayMesh_qskts")
@@ -4697,22 +4744,24 @@ skeleton = NodePath("")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -31.5, 0, -3)
 
 [node name="falaise_03" type="MeshInstance3D" parent="Boundaries/Edge_Cliff_W_01" unique_id=134982862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 6.5030556)
 mesh = SubResource("ArrayMesh_ah4hm")
 skeleton = NodePath("")
 
 [node name="bloc2" type="StaticBody3D" parent="Boundaries/Edge_Cliff_W_01" unique_id=794512028]
 
 [node name="Edge_Cliff_E_01" parent="Boundaries" unique_id=610765137 instance=ExtResource("62_wylke")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 31.5, 0, -3)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 26.685814, 0.012088776, 1.9860439)
 
 [node name="falaise_03" type="MeshInstance3D" parent="Boundaries/Edge_Cliff_E_01" unique_id=1693800568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3925924, 0, 0)
 mesh = SubResource("ArrayMesh_ah4hm")
 skeleton = NodePath("")
 
 [node name="bloc2" type="StaticBody3D" parent="Boundaries/Edge_Cliff_E_01" unique_id=755538275]
 
 [node name="Edge_Cliff_W_02" parent="Boundaries" unique_id=1115225510 instance=ExtResource("58_6ng5s")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -31.5, 0, -16)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.517689, 0, -16)
 
 [node name="falaise_02" type="MeshInstance3D" parent="Boundaries/Edge_Cliff_W_02" unique_id=355596393]
 mesh = SubResource("ArrayMesh_qskts")
@@ -4721,9 +4770,10 @@ skeleton = NodePath("")
 [node name="bloc2" type="StaticBody3D" parent="Boundaries/Edge_Cliff_W_02" unique_id=1763808922]
 
 [node name="Edge_Cliff_E_02" parent="Boundaries" unique_id=1774326682 instance=ExtResource("58_6ng5s")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 31.5, 0, -16)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 26.184883, 0, -8.554884)
 
 [node name="falaise_02" type="MeshInstance3D" parent="Boundaries/Edge_Cliff_E_02" unique_id=1985652357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8636837, 0, 0)
 mesh = SubResource("ArrayMesh_qskts")
 skeleton = NodePath("")
 
@@ -5942,59 +5992,3 @@ transform = Transform3D(-1.1213765, 0, 0.5687289, 0, 1.2573535, 0, -0.5687289, 0
 [node name="fougere2" type="MeshInstance3D" parent="Vegetation/ShrubClusters/Shrub_115" unique_id=1472322227]
 mesh = SubResource("ArrayMesh_rxajp")
 skeleton = NodePath("")
-
-[node name="ForestCanopy" type="Node3D" parent="Decor"]
-
-[node name="CanopyTree_01" parent="Decor/ForestCanopy" unique_id=1600000001 instance=ExtResource("26_6pg61")]
-transform = Transform3D(0.750717, 0, 0.565706, 0, 0.940000, 0, -0.565706, 0, 0.750717, -23.20, 0, -6.00)
-
-[node name="CanopyTree_02" parent="Decor/ForestCanopy" unique_id=1600000002 instance=ExtResource("30_k42ln")]
-transform = Transform3D(0.289419, 0, 1.009325, 0, 1.050000, 0, -1.009325, 0, 0.289419, 23.00, 0, -12.00)
-
-[node name="CanopyTree_03" parent="Decor/ForestCanopy" unique_id=1600000003 instance=ExtResource("30_k42ln")]
-transform = Transform3D(-0.401372, 0, 1.045610, 0, 1.120000, 0, -1.045610, 0, -0.401372, -24.00, 0, -20.00)
-
-[node name="CanopyTree_04" parent="Decor/ForestCanopy" unique_id=1600000004 instance=ExtResource("26_6pg61")]
-transform = Transform3D(-0.780204, 0, 0.487526, 0, 0.920000, 0, -0.487526, 0, -0.780204, 24.00, 0, -27.00)
-
-[node name="CanopyTree_05" parent="Decor/ForestCanopy" unique_id=1600000005 instance=ExtResource("26_6pg61")]
-transform = Transform3D(-1.095814, 0, -0.095871, 0, 1.100000, 0, 0.095871, 0, -1.095814, -23.00, 0, -34.00)
-
-[node name="CanopyTree_06" parent="Decor/ForestCanopy" unique_id=1600000006 instance=ExtResource("30_k42ln")]
-transform = Transform3D(-0.713419, 0, -0.642365, 0, 0.960000, 0, 0.642365, 0, -0.713419, 23.20, 0, -41.00)
-
-[node name="CanopyTree_07" parent="Decor/ForestCanopy" unique_id=1600000007 instance=ExtResource("30_k42ln")]
-transform = Transform3D(-0.206074, 0, -1.060157, 0, 1.080000, 0, 1.060157, 0, -0.206074, -24.00, 0, -48.00)
-
-[node name="CanopyTree_08" parent="Decor/ForestCanopy" unique_id=1600000008 instance=ExtResource("26_6pg61")]
-transform = Transform3D(0.455906, 0, -0.934746, 0, 1.040000, 0, 0.934746, 0, 0.455906, 24.00, 0, -55.00)
-
-[node name="CanopyTree_09" parent="Decor/ForestCanopy" unique_id=1600000009 instance=ExtResource("26_6pg61")]
-transform = Transform3D(0.819726, 0, -0.417671, 0, 0.920000, 0, 0.417671, 0, 0.819726, -23.00, 0, -62.00)
-
-[node name="CanopyTree_10" parent="Decor/ForestCanopy" unique_id=1600000010 instance=ExtResource("30_k42ln")]
-transform = Transform3D(1.102985, 0, 0.194486, 0, 1.120000, 0, -0.194486, 0, 1.102985, 23.30, 0, -69.00)
-
-[node name="CanopyTree_11" parent="Decor/ForestCanopy" unique_id=1600000011 instance=ExtResource("30_k42ln")]
-transform = Transform3D(0.668358, 0, 0.716727, 0, 0.980000, 0, -0.716727, 0, 0.668358, -24.00, 0, -76.00)
-
-[node name="CanopyTree_12" parent="Decor/ForestCanopy" unique_id=1600000012 instance=ExtResource("26_6pg61")]
-transform = Transform3D(0.112891, 0, 1.074084, 0, 1.080000, 0, -1.074084, 0, 0.112891, 24.00, 0, -83.00)
-
-[node name="CanopyTree_13" parent="Decor/ForestCanopy" unique_id=1600000013 instance=ExtResource("26_6pg61")]
-transform = Transform3D(-0.535640, 0, 0.891454, 0, 1.040000, 0, -0.891454, 0, -0.535640, -23.10, 0, -90.00)
-
-[node name="CanopyTree_14" parent="Decor/ForestCanopy" unique_id=1600000014 instance=ExtResource("30_k42ln")]
-transform = Transform3D(-0.853009, 0, 0.344638, 0, 0.920000, 0, -0.344638, 0, -0.853009, 23.40, 0, -97.00)
-
-[node name="CanopyTree_15" parent="Decor/ForestCanopy" unique_id=1600000015 instance=ExtResource("30_k42ln")]
-transform = Transform3D(-1.062518, 0, -0.284701, 0, 1.100000, 0, 0.284701, 0, -1.062518, -24.00, 0, -104.00)
-
-[node name="CanopyTree_16" parent="Decor/ForestCanopy" unique_id=1600000016 instance=ExtResource("26_6pg61")]
-transform = Transform3D(-0.627975, 0, -0.803771, 0, 1.020000, 0, 0.803771, 0, -0.627975, 24.00, 0, -111.00)
-
-[node name="CanopyTree_17" parent="Decor/ForestCanopy" unique_id=1600000017 instance=ExtResource("26_6pg61")]
-transform = Transform3D(-0.016754, 0, -0.959854, 0, 0.960000, 0, 0.959854, 0, -0.016754, -23.50, 0, -118.00)
-
-[node name="CanopyTree_18" parent="Decor/ForestCanopy" unique_id=1600000018 instance=ExtResource("30_k42ln")]
-transform = Transform3D(0.634808, 0, -0.873738, 0, 1.080000, 0, 0.873738, 0, 0.634808, 23.40, 0, -122.00)
